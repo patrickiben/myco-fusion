@@ -1,12 +1,14 @@
 # myco-fusion
 
-**How far can a phone camera go toward a spectrum?** A research workbench you run on your own computer, and a reproducible study on measured spectra.
+**How much of a spectrum can a camera recover from red, green and blue?** Myco-Fusion turns measured reflectance spectra into simulated camera readings, estimates 27 wavelength bands from three color channels and compares each estimate with the original measurement.
+
+Calibration changed the result. With a simulated DSLR calibrated on hundreds of similar objects, **83% of 532 samples** met both draft accuracy targets. With a 24-patch color chart, **60%** did. Use the local workbench to explore how lighting and calibration affect those estimates.
 
 > **Never use this to decide whether a mushroom is safe to eat.** It does not identify species or determine edibility. No phone photo and no wild fungus was tested.
 
-![The Findings tab](docs/img/findings.png)
-
 **[Read the findings](https://patrickiben.github.io/myco-fusion/)** · [Findings as text](docs/FINDINGS.md) · [Test your own phone](docs/PHONE_TEST.md) · [Study plan](study/PLAN.md) · [Data sources](docs/DATA.md) · [Related work](docs/RELATED_WORK.md)
+
+![The Findings tab](docs/img/findings.png)
 
 ## The short answer
 
@@ -79,7 +81,7 @@ Run the tests with `.venv/bin/python -m unittest discover -s tests`. A real-brow
 - **Here:** the study, a tested numerical core with NumPy as its only dependency, and the app.
 - **Not here:** native iPhone capture, RAW decoding, a 3D Gaussian splatting engine, continual learning, species classification, or any physical validation. The original idea included 3D capture; only a tested point-projection function exists (`myco_fusion/geometry.py`).
 
-The next useful steps are the [phone test](docs/PHONE_TEST.md), repeating the study with a measured iPhone sensitivity curve, and pairing phone photos with spectrometer readings using the [capture protocol](docs/CAPTURE_PROTOCOL.md).
+To compare the simulation with a physical camera, start with the [phone test](docs/PHONE_TEST.md). The [capture protocol](docs/CAPTURE_PROTOCOL.md) explains how to pair photographs with spectrometer readings.
 
 ## Credits and license
 
